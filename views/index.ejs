@@ -21,7 +21,7 @@
       <% books.forEach(book => { %>
         <div class="book-card">
           <img 
-            src="https://covers.openlibrary.org/b/isbn/<%= book.coverId %>-L.jpg" 
+            src="https://covers.openlibrary.org/b/isbn/<%= book.isbn %>-L.jpg" 
             alt="Cover of <%= book.title %>" 
             class="book-cover"
             onerror="this.style.display='none'"
