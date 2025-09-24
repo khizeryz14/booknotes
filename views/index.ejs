@@ -1,0 +1,43 @@
+<%- include("./partials/header.ejs") %>
+<%- include("./partials/navbar.ejs") %>
+
+<main class="container">
+  <h1 class="page-title">My Book Notes</h1>
+
+  <!-- Add Book Form -->
+  <section class="add-book">
+    <form action="/add" method="POST" class="book-form">
+      <input type="text" name="title" placeholder="Book Title" required>
+      <input type="text" name="author" placeholder="Author" required>
+      <input type="text" name="coverId" placeholder="Cover ID (ISBN, OLID...)" required>
+      <textarea name="notes" placeholder="Your Notes..." required></textarea>
+      <button type="submit">Add Book</button>
+    </form>
+  </section>
+
+  <!-- List of saved books -->
+  <section class="book-list">
+    <% if (books && books.length > 0) { %>
+      <% books.forEach(book => { %>
+        <div class="book-card">
+          <img 
+            src="https://covers.openlibrary.org/b/isbn/<%= book.coverId %>-L.jpg" 
+            alt="Cover of <%= book.title %>" 
+            class="book-cover"
+            onerror="this.style.display='none'"
+          >
+          <h2><%= book.title %></h2>
+          <h4>by <%= book.author %></h4>
+          <p><%= book.notes %></p>
+          <form action="/delete/<%= book.id %>" method="POST" class="delete-form">
+            <button type="submit" class="delete-btn">Delete</button>
+          </form>
+        </div>
+      <% }) %>
+    <% } else { %>
+      <p class="no-books">No notes added yet. Start by adding one above!</p>
+    <% } %>
+  </section>
+</main>
+
+<%- include("partials/footer") %>
